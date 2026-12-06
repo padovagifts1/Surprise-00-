@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفاجأة خاصة لـ سارة 🎀</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #fff0f6;
+      --bg-peach: #fff5eb;
+      --bg-cream: #fefce8;
+      --ink: #4a152c;
+      --muted: #884d67;
+      --rose: #ec4899;
+      --rose-dark: #db2777;
+      --gold: #f59e0b;
+      --card-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-pink) 0%, var(--bg-peach) 50%, var(--bg-cream) 100%);
+      color: var(--ink);
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px 16px 70px;
+    }
+
+    /* كانفاس الألعاب النارية */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* طبقة البهجة والنجوم والقلوب في الخلفية */
+    .joy-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear infinite;
+      user-select: none;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.78;
+      }
+      85% {
+        opacity: 0.78;
+      }
+      100% {
+        transform: translateY(-112vh) rotate(25deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .main-wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* شاشة القفل الكيوت */
+    .lock-screen {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 32px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(236, 72, 153, 0.16), 0 8px 20px rgba(245, 158, 11, 0.1);
+      animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .cute-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #fce7f3, #fef3c7);
+      color: var(--rose-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid #fbcfe8;
+      margin-bottom: 16px;
+    }
+
+    .lock-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .lock-hint {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 18px;
+      border: 2px solid #fbcfe8;
+      background: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 6px;
+      color: var(--ink);
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .pass-input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 5px rgba(236, 72, 153, 0.14);
+    }
+
+    .unlock-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%, #f59e0b 100%);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(236, 72, 153, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .unlock-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(236, 72, 153, 0.38);
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.97);
+    }
+
+    .error-msg {
+      margin-top: 14px;
+      color: #e11d48;
+      font-weight: 700;
+      font-size: 0.93rem;
+      min-height: 24px;
+    }
+
+    /* محتوى الهدية بعد الفتح */
+    .gift-content {
+      display: none;
+      animation: popIn 0.6s ease;
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-header h1 {
+      font-size: 1.9rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #db2777, #e11d48, #d97706);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .hero-header p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .fireworks-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #fef3c7, #fce7f3);
+      color: #be185d;
+      border: 2px solid #fbcfe8;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.15);
+      transition: transform 0.18s ease;
+    }
+
+    .fireworks-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .fireworks-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* الظرف الكبير */
+    .big-envelope-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 2px solid #fff;
+      border-radius: 30px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 42px rgba(236, 72, 153, 0.13);
+      margin-bottom: 30px;
+    }
+
+    .big-envelope-trigger {
+      width: 100%;
+      background: linear-gradient(145deg, #fff1f2, #fef3c7);
+      border: 2.5px dashed #f472b6;
+      border-radius: 24px;
+      padding: 26px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .big-envelope-trigger:hover {
+      border-style: solid;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(236, 72, 153, 0.14);
+    }
+
+    .big-env-emoji {
+      font-size: 3.3rem;
+      display: block;
+      margin-bottom: 8px;
+      animation: bounceSoft 2.2s infinite ease-in-out;
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .big-envelope-trigger strong {
+      display: block;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #be185d;
+      margin-bottom: 4px;
+    }
+
+    .big-envelope-trigger span {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .big-letter-paper {
+      display: none;
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 26px 22px;
+      border: 2px solid #fce7f3;
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.08);
+      line-height: 1.95;
+      font-size: 1.05rem;
+      animation: popIn 0.4s ease;
+    }
+
+    .big-letter-paper.open {
+      display: block;
+    }
+
+    .big-letter-paper h3 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #db2777;
+      margin-bottom: 12px;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      font-weight: 800;
+      color: #d97706;
+    }
+
+    /* قسم الأظرف الصغيرة */
+    .mini-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .mini-header h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .mini-header p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--card-bg);
+      border: 2px solid #fff;
+      border-radius: 24px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.1);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(236, 72, 153, 0.18);
+    }
+
+    .mini-card .emoji {
+      font-size: 2.3rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .mini-card .title {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .mini-card .sub {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #db2777;
+      background: #fdf2f8;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    /* نافذة الرسالة الصغيرة */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 21, 44, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 30;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
+      border: 2px solid #fbcfe8;
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.22);
+      animation: popIn 0.3s ease;
+    }
+
+    .modal-card .modal-icon {
+      font-size: 2.6rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-card h4 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #db2777;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 1.03rem;
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .modal-close {
+      padding: 11px 28px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <!-- طبقة الألعاب النارية التفاعلية -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- طبقة القلوب والنجوم والبهجة الخفيفة -->
+  <div class="joy-layer" id="joyLayer" aria-hidden="true"></div>
+
+  <div class="main-wrapper">
+    <!-- شاشة القفل -->
+    <section class="lock-screen" id="lockScreen">
+      <div class="lock-card">
+        <div class="cute-pill">🎀 مفاجأة كيوت ومبهجة</div>
+        <h1 class="lock-title">مفاجأة خاصة لـ سارة 🎀</h1>
+        <p class="lock-hint">تلميح الباسورد: سنة مميزة مليانة بهجة وفرح (4 أرقام)</p>
+        <input
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          id="passInput"
+          class="pass-input"
+          placeholder="••••"
+          autocomplete="off"
+        />
+        <button type="button" id="unlockBtn" class="unlock-btn">افتحي المفاجأة ✨</button>
+        <div class="error-msg" id="errorMsg"></div>
+      </div>
+    </section>
+
+    <!-- محتوى الهدية بعد فتح القفل -->
+    <main class="gift-content" id="giftContent">
+      <header class="hero-header">
+        <h1>أهلاً بـ سارة القمر 🎀✨🌸🎆</h1>
+        <p>كل سنة وأنتِ طيبة ومليانة ضحك وبهجة وفرحة ما تنتهيش أبداً</p>
+        <button type="button" id="launchFireworksBtn" class="fireworks-btn">
+          إطلاق ألعاب نارية 🎆
+        </button>
+      </header>
+
+      <!-- الظرف الكبير -->
+      <section class="big-envelope-card">
+        <button type="button" id="bigEnvelopeBtn" class="big-envelope-trigger">
+          <span class="big-env-emoji" id="bigEnvEmoji">💌</span>
+          <strong id="bigEnvTitle">اضغطي هنا لفتح رسالتك الكبيرة يا سارة 💌</strong>
+          <span id="bigEnvSub">رسالة مليانة دفء وبهجة وتمنيات جميلة مخصوص ليكي</span>
+        </button>
+
+        <article class="big-letter-paper" id="bigLetterPaper">
+          <h3>إلى سارة صاحبة القلب الطيب والروح الحلوة 💖✨</h3>
+          <p>
+            يا سارة، حبيت أعملك المفاجأة البسيطة والكيوت دي عشان أقولك إن وجودك دايماً بيضيف
+            بهجة وطاقة جميلة لأي مكان بتكوني فيه. ضحكتك الصافية وروحك الراقية حاجة مميزة بجد،
+            وتستاهلي كل الفرح والنجاح والراحة في الدنيا.
+          </p>
+          <p style="margin-top: 12px;">
+            أتمنى لكِ أياماً كلها ألوان حلوة وأخبار تفرح قلبك، وتحقيق كل اللي بتحلمي بيه وأكتر،
+            وتفضلي دايماً متألقة ومبسوطة وقلبك مليان سلام ورضا وسعادة لا تنتهي.
+          </p>
+          <div class="letter-sign">مع أطيب الأمنيات وأجمل الدعوات لكِ يا سارة 🎀🌸🎆</div>
+        </article>
+      </section>
+
+      <!-- شبكة الأظرف الصغيرة -->
+      <section>
+        <div class="mini-header">
+          <h2>أظرف السعادة لـ سارة 🎁</h2>
+          <p>اضغطي على كل ظرف صغير عشان تشوفي رسالته والألعاب النارية</p>
+        </div>
+        <div class="mini-grid" id="miniGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة عرض الرسالة الصغيرة -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-icon" id="modalIcon">🎀</div>
+      <h4 id="modalTitle">عنوان الظرف</h4>
+      <p id="modalBody">محتوى الرسالة</p>
+      <button type="button" id="modalCloseBtn" class="modal-close">إغلاق الظرف ✨</button>
+    </div>
+  </div>
+
+  <script>
+    // كلمة المرور الخاصة بالهدية
+    const SECRET_PASS = "2026";
+
+    // محتوى الأظرف الصغيرة الـ 6 المخصصة لـ سارة
+    const miniEnvelopesData = [
+      {
+        emoji: "😊",
+        title: "ظرف الضحكة",
+        sub: "افتحي الظرف ✨",
+        body: "يا سارة، ضحكتك الحلوة بتنوّر أي يوم وتخلي الجو كله بهجة، فخليكي دايماً مبتسمة لأن الابتسامة بتليق بيكي جداً."
+      },
+      {
+        emoji: "🌷",
+        title: "ظرف الامتنان",
+        sub: "افتحي الظرف ✨",
+        body: "وجود شخص راقي وجدع زيك يا سارة نعمة كبيرة، شكراً على ذوقك وطيبتك وروحك الجميلة دايماً."
+      },
+      {
+        emoji: "✨",
+        title: "ظرف الذكريات الحلوة",
+        sub: "افتحي الظرف ✨",
+        body: "كل لحظة حلوة وموقف لطيف جمعنا هيفضل ذكرى جميلة، والجاي في حياتك بإذن الله أجمل وأسعد بكتير."
+      },
+      {
+        emoji: "🫶",
+        title: "ظرف السند",
+        sub: "افتحي الظرف ✨",
+        body: "افتكري دايماً إنك عمرك ما لوحدك، وإن في ناس بتتمنالك الخير من قلبها وبتفرح لفرحك ونجاحك يا سارة."
+      },
+      {
+        emoji: "🤲",
+        title: "ظرف الدعوات",
+        sub: "افتحي الظرف ✨",
+        body: "ربنا يسعد قلبك يا سارة، ويريّح بالك، ويحقق لكِ كل اللي بتتمنيه ويكتب لكِ الخير في كل خطوة."
+      },
+      {
+        emoji: "🎁",
+        title: "ظرف المفاجأة",
+        sub: "افتحي الظرف ✨",
+        body: "المفاجأة الحقيقية هي إنك تستاهلي كل حاجة حلوة في الدنيا.. كل سنة وأنتِ بخير وسعادة وتألق يا سارة!"
+      }
+    ];
+
+    // توليد عناصر البهجة العائمة في الخلفية
+    const joyLayer = document.getElementById("joyLayer");
+    const cuteSymbols = ["🎀", "✨", "🌸", "💖", "⭐", "🎉", "🩷", "🌼"];
+    for (let i = 0; i < 36; i++) {
+      const el = document.createElement("span");
+      el.className = "floating-item";
+      el.textContent = cuteSymbols[i % cuteSymbols.length];
+      el.style.left = `${(i * 2.8) % 100}%`;
+      el.style.fontSize = `${15 + (i % 5) * 5}px`;
+      el.style.animationDuration = `${7 + (i % 6) * 1.6}s`;
+      el.style.animationDelay = `${-(i % 9) * 1.3}s`;
+      joyLayer.appendChild(el);
+    }
+
+    // نظام الألعاب النارية على Canvas
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let rockets = [];
+    let autoFireworksTimer = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const fireworkColors = [
+      "#ec4899", // وردي
+      "#f43f5e", // أحمر وردي
+      "#f59e0b", // ذهبي
+      "#fbbf24", // أصفر لامع
+      "#a855f7", // بنفسجي باستيل
+      "#38bdf8", // سماوي مبهج
+      "#fb7185"  // خوخي وردي
+    ];
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.5 + 1.5;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.018 + 0.014;
+        this.size = Math.random() * 3.2 + 1.8;
+      }
+
+      update() {
+        this.vx *= 0.97;
+        this.vy *= 0.97;
+        this.vy += 0.06;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class Rocket {
+      constructor(targetX, targetY) {
+        this.x = targetX + (Math.random() - 0.5) * 80;
+        this.y = canvas.height + 10;
+        this.targetX = targetX;
+        this.targetY = targetY;
+        this.color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+        const distY = this.y - this.targetY;
+        this.vy = -(distY / 28);
+        this.vx = (this.targetX - this.x) / 28;
+        this.exploded = false;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.12;
+        if (this.vy >= -1 || this.y <= this.targetY) {
+          this.exploded = true;
+          createExplosion(this.x, this.y, this.color);
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function createExplosion(x, y, baseColor) {
+      const count = 55;
+      for (let i = 0; i < count; i++) {
+        const color = i % 3 === 0
+          ? fireworkColors[Math.floor(Math.random() * fireworkColors.length)]
+          : baseColor;
+        particles.push(new Particle(x, y, color));
+      }
+    }
+
+    function launchBurst(burstCount = 4) {
+      for (let i = 0; i < burstCount; i++) {
+        setTimeout(() => {
+          const tx = canvas.width * (0.18 + Math.random() * 0.64);
+          const ty = canvas.height * (0.14 + Math.random() * 0.36);
+          rockets.push(new Rocket(tx, ty));
+        }, i * 240);
+      }
+    }
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      rockets = rockets.filter((r) => !r.exploded);
+      rockets.forEach((r) => {
+        r.update();
+        r.draw();
+      });
+
+      particles = particles.filter((p) => p.alpha > 0);
+      particles.forEach((p) => {
+        p.update();
+        p.draw();
+      });
+
+      requestAnimationFrame(animateFireworks);
+    }
+
+    window.onload = function () {
+      animateFireworks();
+    };
+
+    // منطق شاشة كلمة المرور
+    const passInput = document.getElementById("passInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const lockScreen = document.getElementById("lockScreen");
+    const giftContent = document.getElementById("giftContent");
+
+    function handleUnlock() {
+      const entered = passInput.value.trim();
+      if (entered === SECRET_PASS) {
+        errorMsg.textContent = "";
+        lockScreen.style.display = "none";
+        giftContent.style.display = "block";
+
+        // إطلاق احتفالية ألعاب نارية عند فتح الهدية
+        launchBurst(6);
+        if (!autoFireworksTimer) {
+          autoFireworksTimer = setInterval(() => {
+            launchBurst(2);
+          }, 4200);
+        }
+      } else {
+        errorMsg.textContent = "الرقم غير صحيح يا سارة، جرّبي تاني ✨";
+        passInput.value = "";
+        passInput.focus();
+      }
+    }
+
+    unlockBtn.addEventListener("click", handleUnlock);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleUnlock();
+    });
+
+    // زر إطلاق ألعاب نارية إضافية
+    document.getElementById("launchFireworksBtn").addEventListener("click", () => {
+      launchBurst(5);
+    });
+
+    // فتح وإغلاق الظرف الكبير
+    const bigEnvelopeBtn = document.getElementById("bigEnvelopeBtn");
+    const bigLetterPaper = document.getElementById("bigLetterPaper");
+    const bigEnvEmoji = document.getElementById("bigEnvEmoji");
+    const bigEnvTitle = document.getElementById("bigEnvTitle");
+
+    bigEnvelopeBtn.addEventListener("click", () => {
+      const isOpen = bigLetterPaper.classList.toggle("open");
+      bigEnvEmoji.textContent = isOpen ? "💖" : "💌";
+      bigEnvTitle.textContent = isOpen
+        ? "رسالتك مفتوحة يا سارة (اضغطي لإغلاقها)"
+        : "اضغطي هنا لفتح رسالتك الكبيرة يا سارة 💌";
+      if (isOpen) {
+        launchBurst(5);
+      }
+    });
+
+    // بناء الأظرف الصغيرة والنافذة المنبثقة
+    const miniGrid = document.getElementById("miniGrid");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalIcon = document.getElementById("modalIcon");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+    miniEnvelopesData.forEach((item) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "mini-card";
+      card.innerHTML = `
+        <span class="emoji">${item.emoji}</span>
+        <span class="title">${item.title}</span>
+        <span class="sub">${item.sub}</span>
+      `;
+      card.addEventListener("click", () => {
+        modalIcon.textContent = item.emoji;
+        modalTitle.textContent = item.title;
+        modalBody.textContent = item.body;
+        modalOverlay.classList.add("show");
+        launchBurst(3);
+      });
+      miniGrid.appendChild(card);
+    });
+
+    modalCloseBtn.addEventListener("click", () => {
+      modalOverlay.classList.remove("show");
+    });
+
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>
